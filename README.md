@@ -1,66 +1,74 @@
-## Foundry
+# Time-Locked ETH Vault
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+A minimal Ethereum vault with time-locked withdrawals.
 
-Foundry consists of:
+This project demonstrates a **clean protocol core** with a **small frontend** to interact with the contract.
+The focus is on Solidity correctness, security patterns, and clear architecture — not UI complexity.
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+---
 
-## Documentation
+## Features
 
-https://book.getfoundry.sh/
+- ETH deposits with time-based lock
+- Secure withdrawals (Checks–Effects–Interactions)
+- Admin-controlled lock period
+- Events for all state-changing actions
+- Unit tests and invariant tests (Foundry)
+- Minimal frontend (HTML + JS + ethers.js)
 
-## Usage
+---
 
-### Build
+## Tech Stack
 
-```shell
-$ forge build
-```
+- Solidity (Vault contract)
+- Foundry (testing & deployment)
+- Anvil (local blockchain)
+- ethers.js (frontend interaction)
+- HTML / CSS / JavaScript (no framework)
 
-### Test
+---
 
-```shell
-$ forge test
-```
+## Project Structure
 
-### Format
+src/ Solidity contracts
+test/ Unit & invariant tests
+script/ Deployment scripts
+frontend/ Minimal UI (HTML, JS, CSS)
 
-```shell
-$ forge fmt
-```
+---
 
-### Gas Snapshots
+## Usage (Local)
 
-```shell
-$ forge snapshot
-```
+1. Start local chain  
+   ```bash
+   anvil
 
-### Anvil
+2. Deploy contract
 
-```shell
-$ anvil
-```
+forge script script/DeployTimeLockedVault.s.sol \
+  --rpc-url http://127.0.0.1:8545 \
+  --broadcast \
+  --private-key <PRIVATE_KEY>
 
-### Deploy
 
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
+3. Open frontend
 
-### Cast
+cd frontend
+python3 -m http.server
 
-```shell
-$ cast <subcommand>
-```
 
-### Help
+4. Open browser
 
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+http://localhost:8000
+
+---
+
+Notes
+
+The frontend is intentionally minimal.
+
+All security rules are enforced on-chain.
+
+This is a learning & demonstration project, not a production deployment.
+
+
