@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TimeLockedVault</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ethers -->
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.10.0/dist/ethers.umd.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+  <h1>TimeLockedVault</h1>
+
+  <button id="connectBtn">Connect Wallet</button>
+  <p id="account"></p>
+
+  <div class="card">
+    <h3>Deposit</h3>
+    <input id="depositAmount" placeholder="ETH amount">
+    <button id="depositBtn">Deposit</button>
+  </div>
+
+  <div class="card">
+    <h3>Withdraw</h3>
+    <input id="withdrawAmount" placeholder="ETH amount">
+    <button id="withdrawBtn">Withdraw</button>
+  </div>
+
+  <div class="card">
+    <h3>Status</h3>
+    <button id="refreshBtn">Refresh</button>
+    <p id="balance"></p>
+    <p id="unlock"></p>
+    <p id="txStatus"></p>
+  </div>
+</div>
+
+<!-- App Logic -->
+<script src="app.js"></script>
+</body>
+</html>
